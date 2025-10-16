@@ -33,6 +33,7 @@ import java.util.OptionalInt;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import lombok.Getter;
 
 /**
  * A class that represents a trajectory that can be used in an autonomous routine and have triggers
@@ -62,17 +63,17 @@ public class LoggedAutoTrajectory {
   private static final Alert allianceNotReady =
       ChoreoAlert.alert("Alliance used but not ready", kError);
 
-  private final String name;
-  private final Trajectory<? extends TrajectorySample<?>> trajectory;
-  private final TrajectoryLogger<? extends TrajectorySample<?>> trajectoryLogger;
-  private final Supplier<Pose2d> poseSupplier;
-  private final Consumer<Pose2d> resetOdometry;
-  private final Consumer<? extends TrajectorySample<?>> controller;
-  private final AllianceContext allianceCtx;
-  private final Timer activeTimer = new Timer();
-  private final Timer inactiveTimer = new Timer();
-  private final Subsystem driveSubsystem;
-  private final LoggedAutoRoutine routine;
+  @Getter private final String name;
+  @Getter private final Trajectory<? extends TrajectorySample<?>> trajectory;
+  @Getter private final TrajectoryLogger<? extends TrajectorySample<?>> trajectoryLogger;
+  @Getter private final Supplier<Pose2d> poseSupplier;
+  @Getter private final Consumer<Pose2d> resetOdometry;
+  @Getter private final Consumer<? extends TrajectorySample<?>> controller;
+  @Getter private final AllianceContext allianceCtx;
+  @Getter private final Timer activeTimer = new Timer();
+  @Getter private final Timer inactiveTimer = new Timer();
+  @Getter private final Subsystem driveSubsystem;
+  @Getter private final LoggedAutoRoutine routine;
 
   /**
    * A way to create slightly less triggers for many actions. Not static as to not leak triggers

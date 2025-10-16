@@ -1,9 +1,14 @@
 package frc.robot.util;
 
+import choreo.trajectory.SwerveSample;
+import choreo.trajectory.Trajectory;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import frc.robot.FieldConstants;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GeometryUtil {
   /**
@@ -66,5 +71,34 @@ public class GeometryUtil {
 
   public static final boolean isZero(Rotation2d rotation) {
     return rotation.getDegrees() == 0.0;
+  }
+
+  public static final Trajectory<SwerveSample> mirrorAuto(Trajectory<SwerveSample> trajectory) {
+    List<SwerveSample> OriginalSamples = trajectory.samples();
+    ArrayList<SwerveSample> MirroredSamples = new ArrayList<SwerveSample>();
+    double ydistance;
+    for (int i = 0; i < OriginalSamples.size(); i++) {
+      SwerveSample waypoint = OriginalSamples.get(i);
+      ydistance = FieldConstants.fieldWidth / 2 - waypoint.y;
+      SwerveSample NewWaypoint =
+          new SwerveSample(
+              waypoint.t,
+              waypoint.x,
+              waypoint.y + 2 * ydistance,
+              -waypoint.heading,
+              waypoint.vx,
+              -waypoint.vy,
+              -waypoint.omega,
+              waypoint.ax,
+              -waypoint.ay,
+              -waypoint.alpha,
+              waypoint.moduleForcesX(),
+              waypoint.moduleForcesY());
+      MirroredSamples.add(NewWaypoint);
+    }
+    Trajectory<SwerveSample> mirroredTrajectory =
+        new Trajectory<SwerveSample>(
+            "mirroredTrajectory", MirroredSamples, trajectory.splits(), trajectory.events());
+    return mirroredTrajectory;
   }
 }

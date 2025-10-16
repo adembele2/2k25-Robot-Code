@@ -365,9 +365,9 @@ public class V2_RedundancyRobotContainer implements RobotContainer {
             AutonomousCommands.autoALeft(
                 drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
     autoChooser.addRoutine(
-        "4 Piece Right",
+        "Dave Right",
         () ->
-            AutonomousCommands.autoARight(
+            AutonomousCommands.autoARightDAVE(
                 drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
 
     autoChooser.addRoutine(
@@ -382,40 +382,41 @@ public class V2_RedundancyRobotContainer implements RobotContainer {
             AutonomousCommands.autoALeftDAVE(
                 drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
 
-    autoChooser.addRoutine(
-        "3 Piece Left",
-        () ->
-            AutonomousCommands.autoCLeft(
-                drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
-    autoChooser.addRoutine(
-        "3 Piece Left Push",
-        () ->
-            AutonomousCommands.autoCLeftPush(
-                drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
-    autoChooser.addRoutine(
-        "3 Piece Right",
-        () ->
-            AutonomousCommands.autoCRight(
-                drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
-    autoChooser.addRoutine(
-        "3 Piece Right Push",
-        () ->
-            AutonomousCommands.autoCRightPush(
-                drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
-    autoChooser.addRoutine(
-        "2 Piece Left",
-        () ->
-            AutonomousCommands.autoBLeft(
-                drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
-    autoChooser.addRoutine(
-        "2 Piece Right",
-        () ->
-            AutonomousCommands.autoBRight(
-                drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
-    autoChooser.addRoutine(
-        "1 Piece Center",
-        () ->
-            AutonomousCommands.autoDCenter(drive, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "3 Piece Left",
+    //     () ->
+    //         AutonomousCommands.autoCLeft(
+    //             drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "3 Piece Left Push",
+    //     () ->
+    //         AutonomousCommands.autoCLeftPush(
+    //             drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "3 Piece Right",
+    //     () ->
+    //         AutonomousCommands.autoCRight(
+    //             drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "3 Piece Right Push",
+    //     () ->
+    //         AutonomousCommands.autoCRightPush(
+    //             drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "2 Piece Left",
+    //     () ->
+    //         AutonomousCommands.autoBLeft(
+    //             drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "2 Piece Right",
+    //     () ->
+    //         AutonomousCommands.autoBRight(
+    //             drive, intake, superstructure, RobotCameras.V2_REDUNDANCY_CAMS));
+    // autoChooser.addRoutine(
+    //     "1 Piece Center",
+    //     () ->
+    //         AutonomousCommands.autoDCenter(drive, superstructure,
+    // RobotCameras.V2_REDUNDANCY_CAMS));
     SmartDashboard.putData("Autonomous Modes", autoChooser);
   }
 
